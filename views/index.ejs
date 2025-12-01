@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blogs</title>
+    <!-- FIX 1: Point to the correct CSS file location -->
+    <link rel="stylesheet" href="main.css">
+    
+</head>
+<body>
+    
+    <header>
+        <h1>My Blogs</h1>
+        <a href="/compose">Write a Blog</a>
+    </header>
+
+   <main>
+    <!-- The Grid Container -->
+    <div class="post">
+
+        <% posts.forEach((post) => { %>
+            
+            <!-- The Card -->
+            <div class="post-content">
+                 
+                 <!-- FIX 2: Use lowercase 'title' and 'content' to match app.js -->
+                 <h1><%= post.title %></h1>
+                 <p><%= post.content %></p>
+                
+                <!-- The Floating Buttons -->
+                <div class="actions">
+                    
+                    <form action="/edit/<%= post.id %>" method="GET" class="edit-form">
+                        <button type="submit" class="button-group">Edit</button>
+                    </form>
+                    
+                    <form class="delete-form" action="/delete" method="POST">
+                        <input type="hidden" name="deleteId" value="<%= post.id %>">
+                        <button type="submit" class="button-group">Delete</button>
+                    </form>
+
+                </div>
+                
+            </div>
+        <% }) %>
+
+    </div>
+   </main>
+    
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title> 
+    <link rel="stylesheet" href="/main.css">
+    <link rel="stylesheet" href="/edit.css">
+</head>
+<body>
+    
+    <header>
+        <h1>Edit Post</h1>
+        <a href="/">Back to Home</a>
+    </header>
+
+    <!-- The .form-container class creates the centered white box -->
+    <div class="form-container">
+        
+        <form action="/edit" method="post">
+            <!-- 1. HIDDEN ID -->
+            <input type="hidden" name="id" value="<%= post.id %>">
+            
+            <!-- Group 1: Title -->
+            <div class="form-group">
+                <label>Title</label>
+                <!-- Added .form-control class for styling -->
+                <input type="text" 
+                       name="postTitle" 
+                       class="form-control" 
+                       value="<%= post.title %>" 
+                       required>
+            </div>
+            
+            <!-- Group 2: Content -->
+            <div class="form-group">
+                <label>Content</label>
+                <!-- Added .form-control class for styling -->
+                <textarea name="postBody" 
+                          class="form-control" 
+                          rows="8" 
+                          required><%= post.content %></textarea>
+            </div>
+            
+            <!-- Added .btn-submit class for the green button style -->
+            <button type="submit" class="btn-submit">Update Post</button>
+        </form>
+        
+    </div>
+
+</body>
+</html>

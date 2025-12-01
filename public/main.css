@@ -1,0 +1,150 @@
+/* --- GLOBAL RESET --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    color: #333;
+}
+
+header a {
+    text-decoration: none;
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+header a:hover {
+    background-color: #555;
+}
+
+/* --- 1. THE GRID (The <div class="post"> in your HTML) --- */
+.post {
+    column-count: 3;
+    column-gap: 20px;
+    width: 100%;
+    padding: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .post { column-count: 2; }
+}
+@media (max-width: 600px) {
+    .post { column-count: 1; }
+}
+
+/* --- 2. THE CARD (The <div class="post-content"> in your HTML) --- */
+.post-content {
+    /* Masonry Logic */
+    width: 100%;
+    display: inline-block; /* Essential for columns */
+    break-inside: avoid;   /* Don't cut cards in half */
+    margin-bottom: 20px;
+    
+    /* Styling */
+    position: relative;
+    background-color: white;
+    border: 1px solid #e1e4e8;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    
+    /* Spacing */
+    padding: 20px;
+    padding-bottom: 70px; /* Room for buttons */
+    
+    /* Text Logic */
+    overflow-wrap: anywhere; 
+    word-break: break-word;
+}
+
+.post-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+.post-content h1 {
+    font-size: 1.25rem;
+    margin-top: 0;
+    color: #2d3748;
+}
+
+.post-content p {
+    color: #4a5568;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* --- 3. THE FLOATING ACTIONS --- */
+.actions {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease;
+    
+    background: linear-gradient(to top, white 90%, rgba(255,255,255,0));
+}
+
+.post-content:hover .actions {
+    opacity: 1;
+}
+
+/* --- 4. BUTTON STYLES --- */
+.actions form {
+    flex: 1; /* Buttons share equal width */
+}
+
+/* Your HTML uses class="button-group" for the button itself */
+.button-group {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+/* Color based on the form wrapper class */
+.edit-form .button-group {
+    background-color: #48bb78; /* Green */
+}
+
+.delete-form .button-group {
+    background-color: #f56565; /* Red */
+}
+
+.button-group:hover {
+    filter: brightness(90%);
+}

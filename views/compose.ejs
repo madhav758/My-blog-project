@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compose New Post</title>
+    
+    <!-- 1. GLOBAL STYLES -->
+    <link rel="stylesheet" href="/main.css">
+    
+    <!-- 2. FORM STYLES (Reusing the edit styles) -->
+    <link rel="stylesheet" href="/compose.css">
+</head>
+<body>
+    
+    <header>
+        <h1>New Post</h1>
+        <a href="/">Back to Home</a>
+    </header>
+
+    <!-- Reuse the .form-container class for the nice white box -->
+    <div class="form-container">
+        
+        <form action="/compose" method="post">
+            
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" 
+                       name="postTitle" 
+                       class="form-control" 
+                       placeholder="Enter a catchy title..." 
+                       required 
+                       autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label>Content</label>
+                <textarea name="postBody" 
+                          class="form-control" 
+                          placeholder="What's on your mind?" 
+                          rows="8" 
+                          required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">Publish</button>
+            
+        </form>
+        
+    </div>
+
+</body>
+</html>
